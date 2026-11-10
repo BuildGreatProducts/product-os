@@ -1,11 +1,11 @@
 # Start here
 
-The Lifestyle Startup System turns your skill into a product you can scale, in nine steps. Each step is a conversation with your AI agent, and each writes one document to the `docs/` folder in your product's folder.
+ProductOS turns your skill into a product you can scale, in nine steps. Each step is a conversation with your AI agent, and each writes one document to the `docs/` folder in your product's folder.
 
 ## Set up (once, a few minutes)
 
 1. **Make or open your product's folder.** Starting from scratch? An empty folder is all you need.
-2. **Install the system** as a plugin (see `README.md`), or copy this folder into your product folder as `lifestyle-startup-system/`.
+2. **Install the system** as a plugin (see `README.md`), or copy this folder into your product folder as `productos/`.
 3. **Open your agent in your product folder and say "start".** It sets up the folder and asks where you'd like to begin.
 
 ## The nine steps

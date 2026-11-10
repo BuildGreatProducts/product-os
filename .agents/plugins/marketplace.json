@@ -1,11 +1,11 @@
 {
-  "name": "lifestyle-startup-system",
+  "name": "productos",
   "interface": {
-    "displayName": "Lifestyle Startup System"
+    "displayName": "ProductOS"
   },
   "plugins": [
     {
-      "name": "lifestyle-startup-system",
+      "name": "productos",
       "source": {
         "source": "local",
         "path": "."

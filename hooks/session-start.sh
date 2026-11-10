@@ -1,5 +1,5 @@
 #!/bin/sh
-# Lifestyle Startup System session-start greeting (plugin hook). Prints the status script's --greet
+# ProductOS session-start greeting (plugin hook). Prints the status script's --greet
 # JSON, which the agent reads as context; prints nothing in folders that don't use the system, and never fails.
 root="$(cd "$(dirname "$0")/.." && pwd)"
 repo="${CLAUDE_PROJECT_DIR:-$PWD}"

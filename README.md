@@ -1,10 +1,10 @@
-# Lifestyle Startup System
+# ProductOS
 
 **Turn your skill into a product you can scale — with an AI agent doing the heavy lifting.**
 
 > **Want 1-1 support?** Join the **Product Studio** for 1-1 support through the system: **[go.buildgreatproducts.com](https://go.buildgreatproducts.com)**
 
-You already have something people pay for, or would: a profession, a service you sell, deep know-how, a craft. The Lifestyle Startup System takes that skill through nine steps to a live product and its first customers. Each step is one skill your agent runs with you, and each writes one document to your product folder's `docs/`. You can stop after any step and say **"continue"** next time.
+You already have something people pay for, or would: a profession, a service you sell, deep know-how, a craft. ProductOS takes that skill through nine steps to a live product and its first customers. Each step is one skill your agent runs with you, and each writes one document to your product folder's `docs/`. You can stop after any step and say **"continue"** next time.
 
 | # | Step | What you get | Document |
 |---|---|---|---|
@@ -27,7 +27,7 @@ It works for any shape of product — web, mobile or desktop app, browser extens
 ### Claude Code
 
 ```bash
-claude plugin install ./lifestyle-startup-system
+claude plugin install ./productos
 ```
 
 Run it from your product folder, with this folder inside it or next to it.
@@ -35,20 +35,20 @@ Run it from your product folder, with this folder inside it or next to it.
 ### Codex
 
 ```bash
-codex plugin marketplace add ./lifestyle-startup-system
+codex plugin marketplace add ./productos
 ```
 
 ```bash
-codex plugin add lifestyle-startup-system@lifestyle-startup-system
+codex plugin add productos@productos
 ```
 
 ### Cursor
 
-`/add-plugin` needs a git clone (a folder with at least one commit), not a ZIP extract. Point it at this folder. Without git, copy the folder to `~/.cursor/plugins/local/lifestyle-startup-system` and reload the window.
+`/add-plugin` needs a git clone (a folder with at least one commit), not a ZIP extract. Point it at this folder. Without git, copy the folder to `~/.cursor/plugins/local/productos` and reload the window.
 
 ### Claude Desktop / Cowork (no install)
 
-Copy this folder into your product folder as `lifestyle-startup-system/`, and open your **product folder** as the project. The skills are picked up from there.
+Copy this folder into your product folder as `productos/`, and open your **product folder** as the project. The skills are picked up from there.
 
 ## Get started
 
@@ -78,4 +78,4 @@ Everything the system writes for you lives in your product folder's `docs/`. It'
 
 ## Version
 
-**1.0.0** — see `CHANGELOG.md`. Licensed for individual commercial use — see `LICENSE.md`.
+**3.0.0** — see `CHANGELOG.md`. Licensed for individual commercial use — see `LICENSE.md`.

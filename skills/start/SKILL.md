@@ -1,10 +1,10 @@
 ---
 name: start
 description: >-
-  The front door of the Lifestyle Startup System. Sets it up in the member's product folder (root
+  The front door of ProductOS. Sets it up in the member's product folder (root
   CLAUDE.md / AGENTS.md guidelines, version history when the build starts), then reads docs/, tells
   the member in plain words where they are and what the next step does for them, and runs that
-  step. Use when the member says "start", "set up the Lifestyle Startup System", "continue", "what's
+  step. Use when the member says "start", "set up ProductOS", "continue", "what's
   next", "where was I" or "pick up where I left off". Not for carrying on a task already under way
   in this conversation — just keep going with it.
 ---
@@ -19,17 +19,17 @@ One word for the member to remember: **"continue"**. This skill sets the system 
 
 Find the member's **product folder** — the folder that holds everything for this product: `docs/`, the root guidelines, and later any code.
 
-- The current folder is the Lifestyle Startup System's own folder (it has `AUTHORING.md` and `skills/` at the top) → this isn't the product folder. Ask whether the product already has a folder; if not, make one next to it named after the product (default `my-product`). If the system isn't installed as a plugin, copy this folder into the product folder as `lifestyle-startup-system/`. Ask the member to reopen their agent in the product folder, in one plain line, and stop.
+- The current folder is ProductOS's own folder (it has `AUTHORING.md` and `skills/` at the top) → this isn't the product folder. Ask whether the product already has a folder; if not, make one next to it named after the product (default `my-product`). If the system isn't installed as a plugin, copy this folder into the product folder as `productos/`. Ask the member to reopen their agent in the product folder, in one plain line, and stop.
 - A general folder (home, Desktop, Downloads, Documents) isn't a product folder either: ask the same question.
 
 Then, in the product folder:
 
-1. **Root guidelines.** No root `CLAUDE.md` / `AGENTS.md` → copy them whole from this system's `setup/` folder. They exist → never overwrite: append the block between `<!-- BEGIN LIFESTYLE STARTUP SYSTEM -->` and `<!-- END LIFESTYLE STARTUP SYSTEM -->` from the matching file in `setup/`, or, on a re-run, replace everything between those markers with the fresh block. Wire whichever files match the member's coding agent; the default is both.
-2. **A copied-in system stays out of history.** If the system lives in the product folder as `lifestyle-startup-system/`, make sure `.gitignore` has that line. The member's own documents in `docs/` are theirs and stay tracked.
+1. **Root guidelines.** No root `CLAUDE.md` / `AGENTS.md` → copy them whole from this system's `setup/` folder. They exist → never overwrite: append the block between `<!-- BEGIN PRODUCTOS -->` and `<!-- END PRODUCTOS -->` from the matching file in `setup/`, or, on a re-run, replace everything between those markers with the fresh block. Wire whichever files match the member's coding agent; the default is both.
+2. **A copied-in system stays out of history.** If the system lives in the product folder as `productos/`, make sure `.gitignore` has that line. The member's own documents in `docs/` are theirs and stay tracked.
 
 Tell the member what you did in one line: *"I've set up your product folder; everything we write together goes in `docs/`."*
 
-**Done when:** the root guidelines carry exactly one Lifestyle Startup System block.
+**Done when:** the root guidelines carry exactly one ProductOS block.
 
 ### 2. Read where they are
 
@@ -89,6 +89,6 @@ When the build starts (the build plan's phase 0, or any time the member asks), t
 
 ## Verify before handing over
 
-- [ ] The root guidelines carry exactly one Lifestyle Startup System block.
+- [ ] The root guidelines carry exactly one ProductOS block.
 - [ ] The member heard where they are and what's next, in plain words.
 - [ ] The next step is the first match in the table, and it ran from its first step.

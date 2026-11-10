@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Where the member is in the Lifestyle Startup System, in plain English. Read-only.
+"""Where the member is in ProductOS, in plain English. Read-only.
 
   python3 scripts/status.py [--repo PATH]          plain summary for the member
   python3 scripts/status.py --json [--repo PATH]   the same, as JSON (for `start`)
@@ -177,7 +177,7 @@ def is_member_project(repo):
         return True
     for f in ("CLAUDE.md", "AGENTS.md"):
         p = os.path.join(repo, f)
-        if os.path.isfile(p) and "BEGIN LIFESTYLE STARTUP SYSTEM" in open(p, encoding="utf-8", errors="replace").read():
+        if os.path.isfile(p) and "BEGIN PRODUCTOS" in open(p, encoding="utf-8", errors="replace").read():
             return True
     return False
 
@@ -194,7 +194,7 @@ def main():
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "SessionStart",
             "additionalContext": (
-                "The Lifestyle Startup System is set up in this folder. Where the member is: "
+                "ProductOS is set up in this folder. Where the member is: "
                 + summary(st)
                 + "\n\nIf the member's first message doesn't ask for something specific, open with a short, "
                 "plain-English welcome back (two or three lines): where they are and what saying \"continue\" "

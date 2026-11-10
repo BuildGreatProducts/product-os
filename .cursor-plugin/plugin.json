@@ -1,8 +1,8 @@
 {
-  "name": "lifestyle-startup-system",
-  "displayName": "Lifestyle Startup System",
-  "version": "1.0.0",
-  "description": "Lifestyle Startup System — turn your skill into a product you can scale. Nine steps, one skill each: find the idea, shape the offer, set the brand and design system, prototype the key flows on a canvas, plan the build, check security, go live, and grow. Every step writes one numbered document to your docs/ folder.",
+  "name": "productos",
+  "displayName": "ProductOS",
+  "version": "3.0.0",
+  "description": "ProductOS — turn your skill into a product you can scale. Nine steps, one skill each: find the idea, shape the offer, set the brand and design system, prototype the key flows on a canvas, plan the build, check security, go live, and grow. Every step writes one numbered document to your docs/ folder.",
   "author": {
     "name": "Chris Ashby",
     "email": "chris@telescope.design"

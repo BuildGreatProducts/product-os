@@ -1,6 +1,6 @@
 # Authoring guide
 
-How every skill and reference in the Lifestyle Startup System is written. For maintainers and for agents editing the system — not for members. `PLAN.md` holds the design decisions behind it.
+How every skill and reference in ProductOS is written. For maintainers and for agents editing the system — not for members. `PLAN.md` holds the design decisions behind it.
 
 ## The system in one paragraph
 
@@ -84,8 +84,8 @@ Rules:
 1. **Trim what the model already knows; keep what changes its output.** Generic best-practice explanation goes. Examples, patterns, numbers with sources, and "why this one fails" notes stay.
 2. A reference over 100 lines opens with a contents list.
 3. A `checklist` or `research` reference more than 6 months past `last-reviewed` is flagged by the lint; the skill tells the member it is leaning on fresh research for that part.
-4. No ProductOS names, paths (`productos/…`), phase names (Define, Design, Develop, Distribute) or old document names (`DEFINE.md`, `PRD.md`, `ROADMAP.md`) anywhere. Use the step names and document names above.
+4. No ProductOS 2.0 skill names, phase names (Define, Design, Develop, Distribute) or old document names (`DEFINE.md`, `PRD.md`, `ROADMAP.md`) anywhere. Use the step names and document names above.
 
 ## Root guidelines
 
-`start` wires `setup/CLAUDE.md` (and its twin `setup/AGENTS.md`, identical below the title line) into the member's project root, between `<!-- BEGIN LIFESTYLE STARTUP SYSTEM -->` and `<!-- END LIFESTYLE STARTUP SYSTEM -->`, appended — never overwriting an existing file. Those guidelines tell the coding agent that `docs/6-BUILD-PLAN.md` is the build plan, `docs/4-DESIGN.md` is the design law, `docs/5-FLOWS.md` holds the copy rules, and how to work the build phases.
+`start` wires `setup/CLAUDE.md` (and its twin `setup/AGENTS.md`, identical below the title line) into the member's project root, between `<!-- BEGIN PRODUCTOS -->` and `<!-- END PRODUCTOS -->`, appended — never overwriting an existing file. Those guidelines tell the coding agent that `docs/6-BUILD-PLAN.md` is the build plan, `docs/4-DESIGN.md` is the design law, `docs/5-FLOWS.md` holds the copy rules, and how to work the build phases.

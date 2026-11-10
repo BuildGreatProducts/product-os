@@ -1,7 +1,7 @@
 # AGENTS.md
 
-<!-- BEGIN LIFESTYLE STARTUP SYSTEM -->
-## This product runs on the Lifestyle Startup System
+<!-- BEGIN PRODUCTOS -->
+## This product runs on ProductOS
 
 - The system takes the product through nine steps, each run by one skill and each writing one document to `docs/`: `1-IDEA.md`, `2-OFFER.md` (customer, offer, product, pricing), `3-BRAND.md`, `4-DESIGN.md` (+ `4-DESIGN.html`), `5-FLOWS.md`, `6-BUILD-PLAN.md`, `7-SECURITY-AUDIT.md`, `8-GO-LIVE.md`, `9-GO-TO-MARKET.md`. An existing product's path is `docs/0-PATH.md`; a product teardown lives in `docs/audit/`. These documents are the source of intent — don't guess at product decisions they already answer.
 - Each document's `Status:` line (Draft, Done, Extracted) says where that step stands. The product's shape is in `docs/2-OFFER.md` → `## Product`; it decides what "live" means.
@@ -113,4 +113,4 @@ Before writing or changing any UI code:
 ---
 
 **These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, clarifying questions come before implementation rather than after mistakes, no hardcoded style values appear in any diff, and no off-brand terms or banned phrases appear in UI strings.
-<!-- END LIFESTYLE STARTUP SYSTEM -->
+<!-- END PRODUCTOS -->

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lint the Lifestyle Startup System's skills and references (rules in AUTHORING.md).
+"""Lint ProductOS's skills and references (rules in AUTHORING.md).
 
 Run from the repo root:  python3 scripts/lint-skills.py
 Exit code 1 if any ERROR is found; WARNings never fail the run.
@@ -16,7 +16,7 @@ References (skills/*/references/**/*.md)
   WARN   not linked from any SKILL.md or reference (an orphan)
 Everywhere (skills, setup, README, START-HERE)
   ERROR  a relative Markdown link that doesn't resolve
-  ERROR  a ProductOS leftover: productos/ paths, retired skill or document names
+  ERROR  a ProductOS 2.0 leftover: retired skill, document or BONUS doc names
   ERROR  a backticked name that looks like a skill but isn't one
   ERROR  setup/CLAUDE.md and setup/AGENTS.md differ below their title line
   ERROR  a computer:// link
@@ -36,11 +36,9 @@ KINDS = {"curated", "checklist", "research"}
 SHAPES = {"web-app", "mobile-app", "desktop-app", "browser-extension", "agent-plugin", "agent-skill",
           "mcp-server", "chat-assistant", "developer-tool", "productized-service", "website", "digital-product"}
 
-# Leftovers from ProductOS that must not appear in the new system.
+# Leftovers from ProductOS 2.0 that must not appear in 3.0.
 LEFTOVERS = [
-    (r"productos/", "a productos/ path"),
-    (r"\bProductOS\b", "the ProductOS name"),
-    (r"`(?!design-system`)(?:define|design|develop|distribute)-[a-z0-9-]+`", "a retired ProductOS skill name"),
+    (r"`(?!design-system`)(?:define|design|develop|distribute)-[a-z0-9-]+`", "a retired ProductOS 2.0 skill name"),
     (r"(?<![\w-])(?:DEFINE|PRD|ROADMAP|PATH|COPY|DEPLOY|MAGIC-MOMENT|ONBOARDING|LANDING-PAGE|GROWTH-TRACKER)\.md\b",
      "a retired document name"),
     (r"\bBONUS-[A-Za-z-]+\.md\b", "a retired BONUS doc name"),

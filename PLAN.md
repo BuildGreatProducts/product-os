@@ -1,12 +1,12 @@
-# Lifestyle Startup System — restructure plan
+# ProductOS 3.0 — restructure plan
 
-A new plugin, built on `~/Products/product-os-public` (ProductOS 2.0.0), for people with a skill who want to turn it into a product they can scale. Nine steps, numbered in order, each run by one skill and writing its own document.
+A new version of ProductOS, built on `~/Products/product-os-public` (ProductOS 2.0.0), for people with a skill who want to turn it into a product they can scale. Nine steps, numbered in order, each run by one skill and writing its own document.
 
 ## What changes, in one line
 
 ProductOS runs on three layers (phase checklist → ROUTING.md → orchestrator skill → step skill → worksheet → BONUS playbook, all bent by 12 shape files). The new system has one layer: **the skill is the step**. Each skill carries its own reference docs and writes one file.
 
-| | ProductOS 2.0 | Lifestyle Startup System |
+| | ProductOS 2.0 | ProductOS 3.0 |
 |---|---|---|
 | Skills | 45 | 12 (9 step skills + `start`, `path-finder`, `product-audit`) |
 | Where reference material lives | ~12,700 lines in phase folders (checklists, worksheets, BONUS, shapes, routing) | Inside each skill's `references/`, trimmed and tagged (see Reference docs). Outside the skills: only README, START-HERE, setup guidelines |
@@ -212,7 +212,7 @@ The reference docs are kept: each moves into the skill that uses it, under `skil
 ## New repo layout
 
 ```
-lifestyle-startup-system/
+productos/
 ├── .claude-plugin/  .codex-plugin/  .cursor-plugin/  .agents/
 ├── README.md  START-HERE.md  CHANGELOG.md  LICENSE.md
 ├── hooks/                session-start greeting (simplified)
@@ -235,7 +235,7 @@ lifestyle-startup-system/
 
 ## How we build it
 
-1. **Scaffold** — copy manifests, hooks, setup, scripts and licence from product-os-public into this folder; rename to `lifestyle-startup-system`; `git init`.
+1. **Scaffold** — copy manifests, hooks, setup, scripts and licence from product-os-public into this folder; rename to `productos`; `git init`.
 2. **Port references** — move each BONUS doc, worksheet and skill reference into the skill that uses it; trim, split and merge as listed above; add the `kind` and `last-reviewed` frontmatter; add the staleness check to `lint-skills.py`.
 3. **Write the twelve skills** — the nine step skills in order, then `product-audit`, `path-finder` and `start`; each under ~200 lines, run through `lint-skills.py`.
 4. **Rewrite the front door** — README, START-HERE, setup guidelines, session-start hook, status script.
@@ -248,7 +248,7 @@ lifestyle-startup-system/
 3. **Coach-composed `PLAN.md`** — dropped.
 4. **Build plan location** — markdown in the repo; optionally mirrored to a Claude Doc in Claude Code.
 5. **Logo** — direction and a simple wordmark in step 3; a full logo is out of scope.
-6. **Names** — no prefix; the plugin namespace `lifestyle-startup-system:` keeps them apart from ProductOS.
+6. **Names** — no prefix; the plugin namespace `productos:` keeps them apart from ProductOS.
 7. **Design system** — kept as its own skill (step 4), after brand identity. Its primary intake is the chosen direction on the brand-identity canvas, then an image reference; from code only for existing products.
 8. **Product audit** — a teardown skill reviewing UX, conversion, retention and product, with a canvas per flow; usable any time there are screens.
 9. **Security audit** — kept as its own skill (step 7), between the build and go live; its verdict gates `go-live`.

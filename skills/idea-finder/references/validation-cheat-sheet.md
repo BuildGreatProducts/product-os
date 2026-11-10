@@ -5,7 +5,7 @@ last-reviewed: 2026-10-01
 
 # The Idea Validation Cheat Sheet
 
-*A reference for the Lifestyle Startup System — 15 tactics, 8 principles, and a decision tree pulled from 400 founder interviews.*
+*A reference for ProductOS — 15 tactics, 8 principles, and a decision tree pulled from 400 founder interviews.*
 
 ## Contents
 
