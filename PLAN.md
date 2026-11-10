@@ -241,6 +241,61 @@ productos/
 4. **Rewrite the front door** — README, START-HERE, setup guidelines, session-start hook, status script.
 5. **Dry run** — take one real skill (e.g. a sample service business) through all nine steps in a scratch folder, in Claude Code and one other harness; then run `path-finder` and `product-audit` on an existing project (e.g. Chatterbox) and follow the path into existing-code mode; fix what breaks.
 
+## Upgrading from 2.0 (planned and built 2026-11-10)
+
+Members on ProductOS 2.0 have their work in 2.0's documents (`DEFINE.md`, `DESIGN.md`, `PRD.md`, `ROADMAP.md`…) and a 2.0 copy in `productos/`. Nothing in 3.0 reads those documents, so today a 2.0 member who installs 3.0 is greeted with "nothing started". The upgrade carries their work into the numbered documents, so they skip every step they've already done.
+
+### How a 2.0 member gets 3.0
+
+2.0's `update` skill only ever fetches from `product-os-public`, and it merges file by file into `productos/`. Run against 3.0, that merge would leave a half-2.0, half-3.0 folder. So the route is:
+
+1. **A last 2.0 release (2.1.0) in `product-os-public`.** `update` gains one check, before anything else: it looks for a 3.x release at `product-os`, and when there is one it stops, says what 3.0 is in two lines, and gives the install steps from `product-os`. Nothing else in 2.0 changes. (A member on 2.0.x runs the old `update`, which merges 2.1.0 in as usual. 2.1.0's changelog line and its session greeting then say that 3.0 exists, and the next `update` stops and points to `product-os`.)
+2. **The member installs 3.0** (plugin, or a fresh `productos/` copy, which replaces the 2.0 one) and says "continue".
+3. **3.0's `start` spots a 2.0 folder** (`docs/DEFINE.md`, `docs/PLAN.md` or `docs/ROADMAP.md`, and no numbered documents) and runs **`upgrade`**.
+
+### The `upgrade` skill (new, 3.0)
+
+1. **Read everything** in `docs/` and the 2.0 root block. Note the 2.0 version if `productos/` still has one.
+2. **Show the map** below as a short table: each 2.0 document, where it goes, and the status it will get. Ask for a go before writing anything.
+3. **Archive first.** Move every 2.0 document to `docs/archive/2.0/` unchanged. Nothing is deleted.
+4. **Write the 3.0 documents** from the archive, each with a line under the title: *"Carried over from ProductOS 2.0 on <date>."* Status rules: **Done** when the 2.0 section was complete; **Extracted** when it was partial, still an extracted draft, or the 3.0 step adds something 2.0 never had (a canvas, journeys) — the step's skill then reviews it instead of starting blank.
+5. **Write `docs/0-PATH.md`** in path-finder's format: Done lines ticked, Extracted lines as Fast-track, missing steps as Do, in working order. From then on `start` follows it, exactly as for any existing product.
+6. **Re-wire** the root `CLAUDE.md`/`AGENTS.md`: the same `PRODUCTOS` markers, so `start`'s step 1 replaces the 2.0 block in place.
+7. **Commit** if the folder is under version history: *"Upgrade to ProductOS 3.0"*.
+
+### The map
+
+| 2.0 document | 3.0 home | Status |
+|---|---|---|
+| `DEFINE.md` → Idea Audit | `1-IDEA.md` | Done; else step 1 is ticked Done (the product exists) |
+| `DEFINE.md` → Summary, Product Offer, Product Shape, Customer Persona, Pricing Strategy | `2-OFFER.md` → Summary, Offer, Product (`Shape:` from Primary Shape), Customer (13 persona sections trimmed to 3.0's 11 fields), Pricing | Done if all five are filled and none is an extracted draft |
+| `DEFINE.md` → Business Strategy | archive only | — |
+| `DESIGN.md` → Product Identity | `3-BRAND.md` (words, voice, visual style in words) | Done for the words; the brand has no canvas or references, so `brand-identity`'s review offers the visual exploration as optional |
+| `DESIGN.md` tokens + `DESIGN.html` | `4-DESIGN.md` + `4-DESIGN.html` — same Google DESIGN.md format, carried over as is | Done |
+| `COPY.md` | voice → `3-BRAND.md`; per-surface rules → `5-FLOWS.md` → copy rules | — |
+| `MAGIC-MOMENT.md`, `ONBOARDING.md` (+ wireframe), `LANDING-PAGE.md` (+ wireframe), `APP-LISTING.md`, `MARKETPLACE-LISTING.md` | `5-FLOWS.md`: magic moment, the onboarding and front-door flows, links to the 2.0 wireframes in the archive | Extracted: 3.0 adds journeys and canvas screens |
+| `DESIGN-PROMPTS.md` | archive only | — |
+| `PRD.md`, `ROADMAP.md`, `MIGRATION.md`, `REFACTOR.md` | not converted mechanically | Roadmap fully ticked and the product live → build plan ticked Done. Otherwise **Do**: `build-plan` runs in existing-code mode, reading the archived PRD and the roadmap's unticked tasks |
+| `EVALS.md` | stays in `docs/` as is | — (3.0 has no evals step yet) |
+| `SECURITY-AUDIT.md` | `7-SECURITY-AUDIT.md` | Done; the path adds a re-run if it's over 90 days old or the code changed since |
+| `DEPLOY.md` | `8-GO-LIVE.md` (`Live at:` from the deploy notes) | Done if the product is live; else Extracted |
+| `GO-TO-MARKET.md`, `GROWTH-EXPERIMENTS.md`, `GROWTH-TRACKER.md`, `SCALE.md` | `9-GO-TO-MARKET.md`: Strategy, Experiments with the tracker rows, Scale | Done if a strategy existed |
+| `CRO-AUDIT.md`, `ACTIVATION-RETENTION-AUDIT.md`, `design-reviews/` | archive; the path suggests a `product-audit`, which reads them as prior findings | — |
+| `PLAN.md`, `PATH.md`, `PRODUCT-AUDIT.md` | replaced by `0-PATH.md` | — |
+| `SHIP-IN-7.md`, `SELL-IN-30.md` | archive; challenges are retired in 3.0. An open one is mentioned once, with what its next step maps to | — |
+
+### Changes to the rest of 3.0
+
+- `start`: a row in its routing table — a 2.0 folder → `upgrade`.
+- `scripts/status.py`: recognise a 2.0 folder and say so in the greeting ("this folder uses ProductOS 2.0 — say continue to upgrade").
+- `prototype-flows` and `go-live`: add a review mode for an `Extracted` document (`product-offer`, `brand-identity` and `design-system` already have one).
+- `brand-identity`: a review mode note for a 2.0 brand with no canvas.
+- `README.md` / `CHANGELOG.md`: an "Upgrading from 2.0" section.
+
+### Where 3.0 is published (decided 2026-11-10)
+
+3.0 lives only at `github.com/BuildGreatProducts/product-os`; `product-os-public` stays on 2.x. The 2.1.0 release there makes `update` check `product-os` for a 3.x release and, when it finds one, stop before merging and send the member to install 3.0 from `product-os`, then say "continue" so `upgrade` runs.
+
 ## Decisions (settled 2026-11-03)
 
 1. **Shapes** — all 12 kept as rows in one table; flows and go-live guidance written mainly for web app, mobile app, digital product and productized service.
@@ -256,3 +311,4 @@ productos/
 11. **Reference docs** — kept inside each skill, tagged curated, checklist or research; anything that goes stale is researched live instead of stored.
 12. **Visual references in brand identity** — the skill asks for one or more visual references (3–5 recommended) and builds the explorations from them plus the brand words; it finds candidates when the member has none.
 13. **Offer summary** — the pitch at the top of `docs/2-OFFER.md` includes the price, so it reads as a complete offer.
+14. **3.0's home** — published only at `BuildGreatProducts/product-os`; 2.1.0 in `product-os-public` points 2.0 members there.

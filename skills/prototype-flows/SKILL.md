@@ -26,7 +26,8 @@ Take the voice of a senior product designer running a design sprint:
 - `docs/2-OFFER.md` — required: the customer, the offer (pain, outcome, mechanism, proof, guarantee), `## Product` (`Shape: <slug>`) and the pricing. Read the shape's row and its "Prototype flows" note in [../product-offer/references/shapes.md](../product-offer/references/shapes.md).
 - `docs/3-BRAND.md` — required: the tone of voice (and its "we say / we don't say"), the chosen visual direction, the canvas link.
 - `docs/4-DESIGN.md` — required for screen shapes: the tokens every screen uses. Lite mode needs only its brand tokens.
-- `docs/5-FLOWS.md` if it exists — a re-run. Carry over what's settled, show what would change, and ask before overwriting a `Done` document.
+- `docs/5-FLOWS.md` with `Status: Extracted` — carried over from ProductOS 2.0 by `upgrade`: a magic moment, onboarding and front-door notes, copy rules, and links to the old wireframes in `docs/archive/2.0/`. **Review mode:** confirm the magic moment, then map the journeys and design the flows on the canvas as usual, starting from the old wireframes rather than a blank page. Keep the copy rules unless the member changes them. Set `Done` when the verify list passes.
+- `docs/5-FLOWS.md` if it exists (not `Extracted`) — a re-run. Carry over what's settled, show what would change, and ask before overwriting a `Done` document.
 
 If `2-OFFER.md` or `3-BRAND.md` is missing or still `Draft`, stop and run that step (`product-offer`, `brand-identity`); for a screen shape without `4-DESIGN.md`, run **design-system** first. Never invent a price, a voice or a palette to design against.
 

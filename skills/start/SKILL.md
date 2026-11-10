@@ -24,7 +24,7 @@ Find the member's **product folder** — the folder that holds everything for th
 
 Then, in the product folder:
 
-1. **Root guidelines.** No root `CLAUDE.md` / `AGENTS.md` → copy them whole from this system's `setup/` folder. They exist → never overwrite: append the block between `<!-- BEGIN PRODUCTOS -->` and `<!-- END PRODUCTOS -->` from the matching file in `setup/`, or, on a re-run, replace everything between those markers with the fresh block. Wire whichever files match the member's coding agent; the default is both.
+1. **Root guidelines.** No root `CLAUDE.md` / `AGENTS.md` → copy them whole from this system's `setup/` folder. A file from ProductOS 2.0 also has 2.0's coding guidelines *after* its `END` marker: remove them as `upgrade` step 6 says, so there's only one set. They exist → never overwrite: append the block between `<!-- BEGIN PRODUCTOS -->` and `<!-- END PRODUCTOS -->` from the matching file in `setup/`, or, on a re-run, replace everything between those markers with the fresh block. Wire whichever files match the member's coding agent; the default is both.
 2. **A copied-in system stays out of history.** If the system lives in the product folder as `productos/`, make sure `.gitignore` has that line. The member's own documents in `docs/` are theirs and stay tracked.
 
 Tell the member what you did in one line: *"I've set up your product folder; everything we write together goes in `docs/`."*
@@ -45,6 +45,7 @@ The first match wins:
 
 | The state | Next |
 |---|---|
+| A ProductOS 2.0 folder: `docs/DEFINE.md`, `docs/PLAN.md`, `docs/PRD.md` or `docs/ROADMAP.md`, and no numbered documents | `upgrade` — it carries the 2.0 work into the numbered documents and writes the path |
 | Nothing in `docs/` yet | Ask the one question below |
 | `docs/0-PATH.md` exists | The first unticked line on the path |
 | A step document says `Draft` or `Extracted` | That step — carry on or review it |

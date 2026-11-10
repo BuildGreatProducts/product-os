@@ -92,6 +92,16 @@ def read_path(docs):
     return items
 
 
+LEGACY_DOCS = ("DEFINE.md", "PLAN.md", "PRD.md", "ROADMAP.md")
+
+
+def is_legacy(docs, statuses):
+    """A ProductOS 2.0 folder: 2.0 documents and none of 3.0's numbered ones."""
+    if any(statuses.values()) or os.path.isfile(os.path.join(docs, "0-PATH.md")):
+        return False
+    return any(os.path.isfile(os.path.join(docs, f)) for f in LEGACY_DOCS)
+
+
 def state(repo):
     docs = os.path.join(repo, "docs")
     statuses = {s[1]: doc_status(docs, s[2]) for s in STEPS}
@@ -127,6 +137,9 @@ def state(repo):
             if not done(s[1]):
                 nxt = s[1]
                 break
+    if is_legacy(docs, statuses):
+        return {"started": True, "mode": "legacy", "steps": [], "audit": "Not run",
+                "next": "upgrade", "building": None, "all_done": False}
     started = any(statuses.values()) or path is not None
     return {
         "started": started,
@@ -135,18 +148,23 @@ def state(repo):
                    "status": statuses[s[1]] or "Not started"} for s in STEPS],
         "audit": "Done" if audit_done else "Not run",
         "next": nxt,
+        "done": [s[3] for s in STEPS if done(s[1]) or (path is not None and any(
+            t and k == s[1] for t, k, _ in path))],
         "building": {"ticked": build[0], "total": build[1]} if building else None,
         "all_done": nxt is None and started,
     }
 
 
 def summary(st):
+    if st["mode"] == "legacy":
+        return ("This folder holds your ProductOS 2.0 work. Say \"continue\" and your agent will carry it "
+                "into 3.0's nine steps — nothing is lost, and you pick up where you were.")
     if not st["started"]:
         return ("Nothing started yet. Say \"continue\" and your agent will ask one question — "
                 "find an idea, start from an idea you have, or start from something you've already built — "
                 "and take you from there.")
-    done = [s for s in st["steps"] if s["status"] == "Done"]
-    line = f"{len(done)} of 9 steps done" + (f" (last: {done[-1]['name']})" if done else "")
+    done = st["done"]
+    line = f"{len(done)} of 9 steps done" + (f" (last: {done[-1]})" if done else "")
     if st["mode"] == "path":
         line += ", following your product's path"
     if st["all_done"]:
@@ -165,13 +183,15 @@ def summary(st):
                     "Say \"continue\" to carry on with the next one; you can stop after any phase.")
         status = next(x["status"] for x in st["steps"] if x["skill"] == nxt)
         if status in ("Draft", "Extracted"):
-            what = "carry on with it — " + what if status == "Draft" else "review the draft pulled from your product, then " + what
+            what = "carry on with it — " + what if status == "Draft" else "review the draft you already have, then " + what
     return f"{line}. Next up, {name}: {what}. Say \"continue\" to start; you can stop after any step."
 
 
 def is_member_project(repo):
     docs = os.path.join(repo, "docs")
     if os.path.isfile(os.path.join(docs, "0-PATH.md")):
+        return True
+    if any(os.path.isfile(os.path.join(docs, f)) for f in LEGACY_DOCS):
         return True
     if any(os.path.isfile(os.path.join(docs, s[2])) for s in STEPS):
         return True

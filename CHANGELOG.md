@@ -13,4 +13,5 @@ ProductOS 3.0: a ground-up simplification of 2.0.0, aimed at people turning a sk
 - **Go to market** keeps strategy, experiments and scale, written as actions to tick off.
 - **Existing products:** `path-finder` scores what exists and writes the path; `product-audit` tears down every screen for UX, conversion, retention and product, with a canvas per flow.
 - **`start`** replaces setup and continue.
+- **Upgrading from 2.0:** `upgrade` carries a 2.0 folder's work into the numbered documents (originals archived in `docs/archive/2.0/`, nothing deleted) and writes a path that skips the steps already done. 3.0 is published at `github.com/BuildGreatProducts/product-os`; 2.1.0 of `product-os-public` points 2.0 members here.
 - Removed since 2.0: the four phase orchestrators, coach-composed plans, the Ship in 7 and Sell in 30 challenges, and the separate listing, prompt, eval, CRO, design-review and feature-finder skills (their useful material lives on as references).

@@ -28,6 +28,7 @@ Many members have never deployed anything. Take the voice of a patient senior en
 - `docs/2-OFFER.md` → `## Product` (`Shape: <slug>`) and pricing; the shape's **Live means** and **Go live** notes in [../product-offer/references/shapes.md](../product-offer/references/shapes.md).
 - `docs/5-FLOWS.md` — the front door (landing page, store listing copy) and the magic moment the smoke test must reach.
 - **The codebase** — config, environment variables used versus documented, test keys, deploy and packaging files.
+- `docs/8-GO-LIVE.md` with `Status: Extracted` — carried over from 2.0's deploy notes by `upgrade`, for a product that may not be live yet. **Review mode:** check each carried-over step still holds (re-run its check), then carry on from the first one that doesn't, as below.
 - An existing `docs/8-GO-LIVE.md` means the member is resuming: carry on from the first unticked step, re-checking the last ticked one still holds.
 
 ## Workflow

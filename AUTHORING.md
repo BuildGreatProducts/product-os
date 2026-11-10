@@ -4,7 +4,7 @@ How every skill and reference in ProductOS is written. For maintainers and for a
 
 ## The system in one paragraph
 
-Nine steps, one skill each, numbered in order. Each step writes one document to the member's `docs/` folder, named for its step: `1-IDEA.md`, `2-OFFER.md`, `3-BRAND.md`, `4-DESIGN.md` (+ `4-DESIGN.html`), `5-FLOWS.md`, `6-BUILD-PLAN.md`, `7-SECURITY-AUDIT.md`, `8-GO-LIVE.md`, `9-GO-TO-MARKET.md`. Three skills sit outside the sequence: `start` (install and route), `path-finder` (existing products → `0-PATH.md`) and `product-audit` (teardown → `docs/audit/`). There are no phase folders, checklists, worksheets or routing files: **the skill is the step**.
+Nine steps, one skill each, numbered in order. Each step writes one document to the member's `docs/` folder, named for its step: `1-IDEA.md`, `2-OFFER.md`, `3-BRAND.md`, `4-DESIGN.md` (+ `4-DESIGN.html`), `5-FLOWS.md`, `6-BUILD-PLAN.md`, `7-SECURITY-AUDIT.md`, `8-GO-LIVE.md`, `9-GO-TO-MARKET.md`. Four skills sit outside the sequence: `start` (install and route), `path-finder` (existing products → `0-PATH.md`), `product-audit` (teardown → `docs/audit/`) and `upgrade` (a ProductOS 2.0 folder → the numbered documents). There are no phase folders, checklists, worksheets or routing files: **the skill is the step**.
 
 | # | Skill | Writes | Reads first |
 |---|---|---|---|
@@ -20,6 +20,7 @@ Nine steps, one skill each, numbered in order. Each step writes one document to 
 | – | `start` | root `CLAUDE.md` / `AGENTS.md` block | everything in `docs/` |
 | – | `path-finder` | `docs/0-PATH.md` (+ extracted drafts) | the existing product |
 | – | `product-audit` | `docs/audit/` + a canvas per flow | the running product, `2`–`5` |
+| – | `upgrade` | the numbered documents + `docs/0-PATH.md`, from a 2.0 folder | 2.0's `docs/`, archived to `docs/archive/2.0/` |
 
 ## SKILL.md
 

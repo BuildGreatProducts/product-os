@@ -50,6 +50,10 @@ codex plugin add productos@productos
 
 Copy this folder into your product folder as `productos/`, and open your **product folder** as the project. The skills are picked up from there.
 
+## Upgrading from ProductOS 2.0
+
+Install 3.0 (above), open your agent in your product folder and say **"continue"**. It sees your 2.0 documents and runs **upgrade**: it shows you where each one goes, moves the originals unchanged into `docs/archive/2.0/`, writes the numbered 3.0 documents from them, and writes a path that skips every step you've already done. Your offer, brand, design system, security audit, launch and growth work all come across; your PRD and roadmap become the starting list for a 3.0 build plan. Nothing is deleted.
+
 ## Get started
 
 Open your agent in your product folder — an empty folder is fine — and say **"start"**. It sets up your folder (adding a short guidelines block to `CLAUDE.md` / `AGENTS.md`, never overwriting what's there) and asks one question:
@@ -62,7 +66,7 @@ From then on, say **"continue"** in any session. It tells you where you are and 
 
 ## How it's organized
 
-- **`skills/`** — the twelve skills: the nine steps, plus `start`, `path-finder` and `product-audit`. Each folder holds a `SKILL.md` and the `references/` it loads only when it needs them — worked examples, failure patterns, checklists and research guides.
+- **`skills/`** — the thirteen skills: the nine steps, plus `start`, `path-finder`, `product-audit` and `upgrade`. Each folder holds a `SKILL.md` and the `references/` it loads only when it needs them — worked examples, failure patterns, checklists and research guides.
 - **`setup/`** — the guidelines `start` wires into your product folder's root `CLAUDE.md` / `AGENTS.md`, so your coding agent follows your design system, copy rules and build plan.
 - **`scripts/status.py`** — where you are, in plain English (`python3 scripts/status.py --repo <your product folder>`). `scripts/lint-skills.py` is the maintainer's check of every skill and reference.
 - **`hooks/`** — the session-start greeting.

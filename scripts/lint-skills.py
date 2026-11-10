@@ -16,7 +16,8 @@ References (skills/*/references/**/*.md)
   WARN   not linked from any SKILL.md or reference (an orphan)
 Everywhere (skills, setup, README, START-HERE)
   ERROR  a relative Markdown link that doesn't resolve
-  ERROR  a ProductOS 2.0 leftover: retired skill, document or BONUS doc names
+  ERROR  a ProductOS 2.0 leftover: retired skill, document or BONUS doc names (skills/upgrade and
+         lines that mention 2.0 are exempt: they name 2.0's documents on purpose)
   ERROR  a backticked name that looks like a skill but isn't one
   ERROR  setup/CLAUDE.md and setup/AGENTS.md differ below their title line
   ERROR  a computer:// link
@@ -176,8 +177,12 @@ def check_text():
             link_targets.add(full)
             if not os.path.exists(full):
                 errors.append(f"{rel(path)}: link to {target} doesn't resolve")
+        upgrade = os.sep + os.path.join("skills", "upgrade") + os.sep in path
         for n, line in enumerate(text.split("\n"), 1):
             for pattern, what in LEFTOVERS:
+                # The upgrade skill, and any line about 2.0, name 2.0's documents on purpose.
+                if upgrade or "2.0" in line:
+                    continue
                 if re.search(pattern, line):
                     errors.append(f"{rel(path)}:{n}: {what}")
             for name in looks_like_skill.findall(line):

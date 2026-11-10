@@ -105,7 +105,7 @@ Shape: <slug> · Stage: <stage>
 <Files, URLs and listings the scores came from.>
 ```
 
-List the path in working order, not step order. Start each line with the step's number and name exactly as in the steps table (`2. Offer`, `6. Build plan`), or `Product audit`, so `start` can match it. Write **Done** steps as ticked `- [x]` lines — they have no document of their own, and later steps treat a ticked line as done. `start` ticks a line once that step's document reaches `Status: Done` (product audit: once `docs/audit/REPORT.md` exists), and runs the first unticked one.
+List the path in working order, not step order. Start each line with the step's number and name, exactly one of `1. Idea`, `2. Offer`, `3. Brand`, `4. Design system`, `5. Flows`, `6. Build plan`, `7. Security audit`, `8. Go live`, `9. Go to market`, or `Product audit`, so `start` can match it. Write **Done** steps as ticked `- [x]` lines — they have no document of their own, and later steps treat a ticked line as done. `start` ticks a line once that step's document reaches `Status: Done` (product audit: once `docs/audit/REPORT.md` exists), and runs the first unticked one.
 
 ## Verify before delivering
 

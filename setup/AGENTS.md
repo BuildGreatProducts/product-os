@@ -19,6 +19,9 @@
 - If building shows the plan is wrong or work is missing, stop, say what you found, and update the plan with the member's agreement before carrying on. New work goes in as boxes in the plan, not as side tasks.
 - Existing code: the plan's keep-or-remove decisions are final. If a phase can't pass, tell the member and offer to reset to the last phase commit (or the `pre-rebuild-<date>` tag).
 - When every box is ticked, the next step is the security audit (`docs/7-SECURITY-AUDIT.md`), then go live.
+
+---
+
 Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
 
 **Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
