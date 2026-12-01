@@ -27,10 +27,14 @@ It works for any shape of product — web, mobile or desktop app, browser extens
 ### Claude Code
 
 ```bash
-claude plugin install ./productos
+claude plugin marketplace add ./productos
 ```
 
-Run it from your product folder, with this folder inside it or next to it.
+```bash
+claude plugin install productos@productos
+```
+
+Run both from your product folder, with this folder inside it as `productos/`.
 
 ### Codex
 
